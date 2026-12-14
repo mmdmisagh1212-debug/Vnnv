@@ -1,1 +1,307 @@
 
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MISI4582_5</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+:root{--bg:#090d19;--panel:#121a2d;--card:#18233a;--line:#293752;--text:#f4f6ff;--muted:#92a0b9;--a:#8b5cf6;--b:#438bff}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -20%,#37316a 0,transparent 55%),var(--bg);color:var(--text);font-family:Vazirmatn,sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.login{min-height:100vh;display:grid;place-items:center;padding:20px}
+.loginbox{width:100%;max-width:390px;background:var(--panel);border:1px solid var(--line);border-radius:25px;padding:30px;box-shadow:0 25px 80px #0008}
+.logo{width:58px;height:58px;border-radius:18px;background:linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center;font-size:26px;font-weight:900}
+input,select{width:100%;padding:13px;background:#0b1222;border:1px solid var(--line);border-radius:12px;color:white;margin:7px 0 16px;outline:none}
+label{font-size:13px;color:var(--muted)}
+.btn{background:linear-gradient(110deg,var(--a),var(--b));color:white;border:0;border-radius:12px;padding:12px 19px;font-weight:700}
+.full{width:100%}
+.app{display:none;max-width:1450px;margin:auto;padding:25px}
+.header{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:25px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand h2{font-size:19px;margin:0}
+.brand p{font-size:11px;color:var(--muted);margin:3px 0}
+.profile{padding:10px 15px;border:1px solid var(--line);border-radius:13px;background:var(--panel);font-size:12px}
+.welcome{background:linear-gradient(115deg,#26234d,#172a4a,#172038);border:1px solid #47416c;border-radius:22px;padding:25px;margin-bottom:23px}
+.welcome h1{font-size:23px;margin:0 0 7px}
+.welcome p{font-size:12px;color:#c3c7e4;margin:0}
+.menu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:23px}
+.menu button{background:linear-gradient(145deg,#1c2943,#131b2e);border:1px solid var(--line);border-radius:17px;color:white;text-align:right;padding:18px;transition:.2s}
+.menu button:hover{border-color:var(--a);transform:translateY(-3px)}
+.menu .ico{font-size:25px;display:block;margin-bottom:12px}
+.menu strong{display:block;font-size:14px}
+.menu small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:20px}
+.card{background:linear-gradient(145deg,#19253d,#111a2c);border:1px solid var(--line);border-radius:18px;padding:19px}
+.statname{font-size:12px;color:var(--muted)}
+.statnum{font-size:27px;font-weight:800;margin-top:8px}
+.page{display:none}
+.page.active{display:block}
+.pagehead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:20px 0 15px}
+.pagehead h2{font-size:18px;margin:0}
+.countrygrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.country{background:#17223a;border:1px solid var(--line);border-radius:15px;padding:16px;text-align:right;color:white}
+.country:hover{border-color:var(--a)}
+.country span{font-size:27px}
+.country b{display:block;margin-top:8px}
+.country small{color:var(--muted);font-size:11px}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 15px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:15px}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{text-align:right;padding:13px;border-bottom:1px solid var(--line);font-size:12px}
+th{color:var(--muted);background:#101a2d}
+.status{background:#164b3b;color:#65e8b6;padding:5px 9px;border-radius:20px;font-size:10px}
+.off{background:#492632;color:#ff9eae}
+.mini{border:0;background:#293752;color:white;border-radius:8px;padding:7px 9px;font-size:11px;margin:2px}
+.red{background:#562738}
+.green{background:#15523d}
+.actions{display:flex;flex-wrap:wrap}
+.notice{color:var(--muted);font-size:12px;line-height:2;margin-top:13px}
+.swatches{display:flex;gap:12px;flex-wrap:wrap}
+.swatch{width:32px;height:32px;border:3px solid #ffffff44;border-radius:50%}
+@media(max-width:850px){.menu,.stats,.countrygrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:500px){
+.app{padding:14px}
+.header{align-items:flex-start}
+.brand h2{font-size:16px}
+.welcome h1{font-size:19px}
+.menu{gap:9px}
+.menu button{padding:13px}
+.menu strong{font-size:12px}
+.menu small{font-size:10px}
+.card{padding:13px}
+.statnum{font-size:21px}
+.formgrid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="login" id="login">
+ <div class="loginbox">
+  <div class="logo">M</div>
+  <h2>MISI4582_5</h2>
+  <p style="color:var(--muted);font-size:13px">به پنل مدیریت خوش آمدید</p>
+  <label>نام کاربری</label>
+  <input id="username" value="misi4582_5">
+  <label>رمز عبور</label>
+  <input id="password" type="password" placeholder="رمز عبور">
+  <button class="btn full" onclick="login()">ورود به پنل</button>
+  <p id="error" style="color:#ff8795;font-size:12px"></p>
+ </div>
+</div>
+
+<div class="app" id="app">
+ <header class="header">
+  <div class="brand">
+   <div class="logo">M</div>
+   <div><h2>MISI4582_5</h2><p>پنل مدیریت کانفیگ</p></div>
+  </div>
+  <div class="profile">● مدیر پنل</div>
+ </header>
+
+ <div class="welcome">
+  <h1>خوش آمدید 👋</h1>
+  <p>مدیریت کانفیگ‌ها و تنظیمات پنل شما</p>
+ </div>
+
+ <div class="menu" id="mainMenu">
+  <button onclick="openPage('create')"><span class="ico">＋</span><strong>ساخت کانفیگ جدید</strong><small>ایجاد و ثبت کانفیگ</small></button>
+  <button onclick="openPage('configs')"><span class="ico">▤</span><strong>مدیریت کانفیگ‌ها</strong><small>ویرایش، حذف و دانلود</small></button>
+  <button onclick="openPage('countries')"><span class="ico">🌍</span><strong>انتخاب کشور</strong><small>مشاهده کانفیگ‌های کشورها</small></button>
+  <button onclick="openPage('settings')"><span class="ico">⚙️</span><strong>تنظیمات پنل</strong><small>رمز عبور و رنگ‌بندی</small></button>
+  <button onclick="logout()"><span class="ico">⇥</span><strong>خروج از پنل</strong><small>خروج از حساب مدیریت</small></button>
+ </div>
+
+ <div class="stats">
+  <div class="card"><div class="statname">کل کانفیگ‌ها</div><div class="statnum" id="total">۰</div></div>
+  <div class="card"><div class="statname">کانفیگ‌های فعال</div><div class="statnum" id="active">۰</div></div>
+  <div class="card"><div class="statname">حجم ثبت‌شده</div><div class="statnum" id="volume">۰ GB</div></div>
+  <div class="card"><div class="statname">کشورها</div><div class="statnum">۸</div></div>
+ </div>
+
+ <section class="page" id="create">
+  <div class="pagehead"><h2 id="formTitle">ساخت کانفیگ جدید</h2><button class="mini" onclick="home()">بازگشت به داشبورد</button></div>
+  <div class="card">
+   <div class="formgrid">
+    <div><label>نام کانفیگ</label><input id="name" placeholder="نام کانفیگ را وارد کنید"></div>
+    <div><label>انتخاب کشور</label><select id="country"></select></div>
+    <div><label>حجم کانفیگ (GB)</label><input id="gb" type="number" min="1" placeholder="مثلاً ۱۰"></div>
+    <div><label>مدت اعتبار (روز)</label><input id="days" type="number" min="1" placeholder="مثلاً ۳۰"></div>
+    <div><label>تعداد کاربران</label><input id="users" type="number" min="1" value="1"></div>
+    <div><label>سیم‌کارت</label><select id="sim"><option>همراه اول</option><option>ایرانسل</option><option>رایتل</option><option>سایر</option></select></div>
+    <div><label>انتخاب بازی</label><select id="game"><option>کالاف دیوتی</option><option>پابجی</option></select></div>
+   </div>
+   <button class="btn" onclick="save()">ذخیره کانفیگ</button>
+   <button class="mini" onclick="clearForm()">پاک کردن فرم</button>
+  </div>
+ </section>
+
+ <section class="page" id="configs">
+  <div class="pagehead"><h2>مدیریت کانفیگ‌ها</h2><button class="btn" onclick="openPage('create')">＋ ساخت کانفیگ</button></div>
+  <div class="tablewrap"><table>
+   <thead><tr><th>نام</th><th>کشور</th><th>حجم</th><th>روز</th><th>سیم‌کارت</th><th>وضعیت</th><th>عملیات</th></tr></thead>
+   <tbody id="rows"></tbody>
+  </table></div>
+  <p id="empty" class="notice">هنوز کانفیگی ثبت نشده است.</p>
+ </section>
+
+ <section class="page" id="countries">
+  <div class="pagehead"><h2>انتخاب کشور</h2></div>
+  <div class="countrygrid" id="countryGrid"></div>
+ </section>
+
+ <section class="page" id="settings">
+  <div class="pagehead"><h2>تنظیمات پنل</h2></div>
+  <div class="card">
+   <h3>تغییر رنگ پنل</h3>
+   <div class="swatches">
+    <button class="swatch" style="background:#8b5cf6" onclick="theme('#8b5cf6')"></button>
+    <button class="swatch" style="background:#438bff" onclick="theme('#438bff')"></button>
+    <button class="swatch" style="background:#e34b65" onclick="theme('#e34b65')"></button>
+    <button class="swatch" style="background:#e58a26" onclick="theme('#e58a26')"></button>
+    <button class="swatch" style="background:#13a887" onclick="theme('#13a887')"></button>
+    <button class="swatch" style="background:#d34bc7" onclick="theme('#d34bc7')"></button>
+   </div>
+  </div>
+  <div class="card" style="margin-top:15px">
+   <h3>تغییر رمز عبور</h3>
+   <label>رمز جدید</label><input id="newPassword" type="password">
+   <button class="btn" onclick="changePassword()">ذخیره رمز جدید</button>
+  </div>
+  <div class="card" style="margin-top:15px">
+   <h3>اطلاعات کانفیگ پایه</h3>
+   <label>کلید خصوصی</label><input id="privateKey" type="password">
+   <label>کلید از پیش‌اشتراکی</label><input id="psk" type="password">
+   <button class="btn" onclick="saveKeys()">ذخیره اطلاعات</button>
+  </div>
+ </section>
+</div>
+
+<script>
+const countries=[
+['آلمان','🇩🇪'],['ترکیه','🇹🇷'],['ایران','🇮🇷'],['امارات','🇦🇪'],
+['قطر','🇶🇦'],['فنلاند','🇫🇮'],['برزیل','🇧🇷'],['فرانسه','🇫🇷']
+];
+const BASE={
+ address:'79.243.240.116/24',
+ dns:'8.8.8.8, 8.8.4.4, 1.1.1.1, 1.0.0.1, 208.67.222.222, 208.67.220.220',
+ port:'26412',mtu:'1400',
+ endpoint:'dns.ae1.gaminglabs.xyz:51820',
+ publicKey:'usiRjNrEAzH0W6JqJiXv9zU0tuIVss3Yfsi6+Pp7acw='
+};
+let data=JSON.parse(localStorage.getItem('misi5_configs')||'[]');
+let editing=null;
+let filter='';
+const $=id=>document.getElementById(id);
+function fa(n){return Number(n).toLocaleString('fa-IR')}
+function login(){
+ if($('username').value==='misi4582_5'&&$('password').value===(localStorage.getItem('misi5_pass')||'misi4582_5')){
+ $('login').style.display='none';$('app').style.display='block';render();
+ }else $('error').textContent='نام کاربری یا رمز عبور اشتباه است.';
+}
+function logout(){$('app').style.display='none';$('login').style.display='grid';$('password').value=''}
+function openPage(id){
+ document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+ $(id).classList.add('active');
+ $('mainMenu').style.display='none';
+ document.querySelector('.welcome').style.display='none';
+ document.querySelector('.stats').style.display='none';
+}
+function home(){
+ document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+ $('mainMenu').style.display='grid';
+ document.querySelector('.welcome').style.display='block';
+ document.querySelector('.stats').style.display='grid';
+ filter='';render();
+}
+function renderCountries(){
+ $('country').innerHTML=countries.map(c=>`<option>${c[0]}</option>`).join('');
+ $('countryGrid').innerHTML=countries.map(c=>`<button class="country" onclick="countryFilter('${c[0]}')"><span>${c[1]}</span><b>${c[0]}</b><small>${fa(data.filter(x=>x.country===c[0]).length)} کانفیگ</small></button>`).join('');
+}
+function countryFilter(c){filter=c;openPage('configs');render()}
+function render(){
+ localStorage.setItem('misi5_configs',JSON.stringify(data));
+ $('total').textContent=fa(data.length);
+ $('active').textContent=fa(data.filter(x=>x.active).length);
+ $('volume').textContent=fa(data.reduce((s,x)=>s+Number(x.gb),0))+' GB';
+ renderCountries();
+ let list=filter?data.filter(x=>x.country===filter):data;
+ $('rows').innerHTML=list.map(x=>`<tr>
+ <td>${esc(x.name)}</td><td>${countries.find(c=>c[0]===x.country)?.[1]||''} ${x.country}</td>
+ <td>${fa(x.gb)} GB</td><td>${fa(x.days)}</td><td>${esc(x.sim)}</td>
+ <td><span class="status ${x.active?'':'off'}">${x.active?'فعال':'غیرفعال'}</span></td>
+ <td><div class="actions">
+ <button class="mini" onclick="edit('${x.id}')">ویرایش</button>
+ <button class="mini green" onclick="toggle('${x.id}')">${x.active?'غیرفعال':'فعال'}</button>
+ <button class="mini" onclick="download('${x.id}')">دانلود</button>
+ <button class="mini red" onclick="del('${x.id}')">حذف</button>
+ </div></td></tr>`).join('');
+ $('empty').style.display=list.length?'none':'block';
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function save(){
+ let name=$('name').value.trim(),gb=Number($('gb').value),days=Number($('days').value),users=Number($('users').value);
+ if(!name||gb<=0||days<=0||users<=0){alert('تمام اطلاعات را درست وارد کنید.');return}
+ let item={id:editing||String(Date.now()),name,country:$('country').value,gb,days,users,sim:$('sim').value,game:$('game').value,active:true};
+ if(editing){let i=data.findIndex(x=>x.id===editing);item.active=data[i]?.active??true;data[i]=item}
+ else data.push(item);
+ editing=null;clearForm();render();home();
+}
+function clearForm(){
+ ['name','gb','days'].forEach(id=>$(id).value='');
+ $('users').value=1;editing=null;$('formTitle').textContent='ساخت کانفیگ جدید';
+}
+function edit(id){
+ let x=data.find(x=>x.id===id);if(!x)return;
+ editing=id;
+ $('name').value=x.name;$('country').value=x.country;$('gb').value=x.gb;
+ $('days').value=x.days;$('users').value=x.users;$('sim').value=x.sim;$('game').value=x.game;
+ $('formTitle').textContent='ویرایش کانفیگ';openPage('create');
+}
+function toggle(id){let x=data.find(x=>x.id===id);if(x)x.active=!x.active;render()}
+function del(id){if(confirm('کانفیگ حذف شود؟')){data=data.filter(x=>x.id!==id);render()}}
+function saveKeys(){
+ localStorage.setItem('misi5_private',$('privateKey').value);
+ localStorage.setItem('misi5_psk',$('psk').value);
+ alert('اطلاعات ذخیره شد.');
+}
+function download(id){
+ let x=data.find(x=>x.id===id);if(!x)return;
+ let key=localStorage.getItem('misi5_private')||'';
+ let psk=localStorage.getItem('misi5_psk')||'';
+ if(!key){alert('ابتدا کلید خصوصی را در تنظیمات وارد کنید.');openPage('settings');return}
+ let content=`[Interface]
+PrivateKey = ${key}
+Address = ${BASE.address}
+DNS = ${BASE.dns}
+ListenPort = ${BASE.port}
+MTU = ${BASE.mtu}
+
+[Peer]
+PublicKey = ${BASE.publicKey}
+${psk?'PresharedKey = '+psk+'\n':''}AllowedIPs = ::/0
+Endpoint = ${BASE.endpoint}
+PersistentKeepalive = 1
+`;
+ let blob=new Blob([content],{type:'text/plain'});
+ let a=document.createElement('a');a.href=URL.createObjectURL(blob);
+ a.download=x.name.replace(/[^a-zA-Z0-9_-]/g,'_')+'.conf';a.click();
+ URL.revokeObjectURL(a.href);
+}
+function changePassword(){
+ let p=$('newPassword').value;
+ if(p.length<6){alert('رمز باید حداقل ۶ کاراکتر باشد.');return}
+ localStorage.setItem('misi5_pass',p);$('newPassword').value='';
+ alert('رمز جدید ذخیره شد.');
+}
+function theme(c){document.documentElement.style.setProperty('--a',c);localStorage.setItem('misi5_theme',c)}
+if(localStorage.getItem('misi5_theme'))theme(localStorage.getItem('misi5_theme'));
+renderCountries();
+</script>
+</body>
+    </html>
+
